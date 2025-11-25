@@ -2,9 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* ============================================================
-                        USER + LOGIN DATA
-============================================================ */
+ //USER + LOGIN DATA
+
 struct User {
     char username[50];
     char password[50];
@@ -19,7 +18,7 @@ struct User users[5] = {
 };
 int numUsers = 5;
 
-/* LOGIN FUNCTION */
+ //LOGIN FUNCTION 
 int loginUser(char username[], char password[]) {
     int i;
     for (i = 0; i < numUsers; i++) {
@@ -31,9 +30,7 @@ int loginUser(char username[], char password[]) {
     return 0;
 }
 
-/* ============================================================
-                        PASSENGER DATA
-============================================================ */
+ //PASSENGER DATA
 struct Passenger {
     char name[50];
     int age;
@@ -43,9 +40,8 @@ struct Passenger {
 struct Passenger passengers[200];
 int passengerCount = 0;
 
-/* ============================================================
-                        BUS INFORMATION
-============================================================ */
+ //BUS INFORMATION
+
 struct Bus {
     int busNumber;
     char source[50];
@@ -60,9 +56,8 @@ struct Bus buses[3] = {
 };
 int numBuses = 3;
 
-/* ============================================================
-                        FILE HANDLING
-============================================================ */
+ //FILE HANDLING
+
 void loadData() {
     FILE *fp = fopen("reservations.txt","r");
     if(fp == NULL) return;
@@ -73,7 +68,8 @@ void loadData() {
                   &passengers[passengerCount].seat,
                   &passengers[passengerCount].busNum) != EOF) {
         passengerCount++;
-        if(passengerCount >= 200) break; // avoid overflow
+        if(passengerCount >= 200) break; 
+		// avoid overflow
     }
     fclose(fp);
 }
@@ -90,10 +86,8 @@ void saveData() {
     }
     fclose(fp);
 }
+ //SEAT CHECKING + AVAILABLE SEAT DISPLAY
 
-/* ============================================================
-               SEAT CHECKING + AVAILABLE SEAT DISPLAY
-============================================================ */
 int isSeatFree(int busNum, int seat) {
     int i;
     for(i=0; i<passengerCount; i++) {
@@ -115,9 +109,8 @@ void showAvailableSeats(int busNum) {
     }
 }
 
-/* ============================================================
-                   CHOOSE BUS USING DESTINATION
-============================================================ */
+ //CHOOSE BUS USING DESTINATION
+
 int chooseBusByDestination() {
     char dest[50];
     int i;
@@ -137,10 +130,8 @@ int chooseBusByDestination() {
     printf("No bus found for destination.\n");
     return -1;
 }
+ //BOOKING FUNCTION
 
-/* ============================================================
-                        BOOKING FUNCTION
-============================================================ */
 void bookTicket() {
     if(passengerCount >= 200) {
         printf("Cannot book more tickets. Bus is full.\n");
@@ -212,9 +203,8 @@ int bookedSeats;
     }
 }
 
-/* ============================================================
-                       CANCEL TICKET FUNCTION
-============================================================ */
+  // CANCEL TICKET FUNCTION
+
 void cancelTicket() {
     char name[50];
     int i, found = 0;
@@ -235,9 +225,8 @@ void cancelTicket() {
     if(!found) printf("No ticket found!\n");
 }
 
-/* ============================================================
-                       BUS STATUS FUNCTION
-============================================================ */
+ //BUS STATUS FUNCTION
+
 void checkBusStatus() {
     int bus;
     printf("\nEnter Bus Number: ");
@@ -263,9 +252,8 @@ void checkBusStatus() {
     printf("Bus not found!\n");
 }
 
-/* ============================================================
-                           MENUS
-============================================================ */
+ //MENUS
+
 void userMenu();
 void mainMenu() {
     int choice;
@@ -317,9 +305,8 @@ void userMenu() {
     }
 }
 
-/* ============================================================
-                           MAIN
-============================================================ */
+ //MAIN
+
 int main() {
     loadData();
     mainMenu();
